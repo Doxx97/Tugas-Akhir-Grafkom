@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build_opengl",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-g",
+        "-std=c++17",
+
+        "-I${workspaceFolder}/include",
+        "-I${workspaceFolder}/include/imgui",
+        "-I${workspaceFolder}/include/imgui/backends",
+
+        "-L${workspaceFolder}/lib",
+
+        "${workspaceFolder}/src/main.cpp",
+        "${workspaceFolder}/src/glad.c",
+
+        "${workspaceFolder}/include/imgui/imgui.cpp",
+        "${workspaceFolder}/include/imgui/imgui_draw.cpp",
+        "${workspaceFolder}/include/imgui/imgui_tables.cpp",
+        "${workspaceFolder}/include/imgui/imgui_widgets.cpp",
+
+        "${workspaceFolder}/include/imgui/backends/imgui_impl_glfw.cpp",
+        "${workspaceFolder}/include/imgui/backends/imgui_impl_opengl3.cpp",
+
+        "-lglfw3",
+        "-lassimp",
+        "-lgdi32",
+        "-lopengl32",
+
+        "-o",
+        "${workspaceFolder}/cutable.exe"
+      ],
+
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
